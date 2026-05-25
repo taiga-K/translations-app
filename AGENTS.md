@@ -28,7 +28,7 @@ This starts both services concurrently via `concurrently`:
 
 ### Environment variables
 
-Create `.env` from `.env.example`. The only required variable is `GOOGLE_TRANSLATE_API_KEY`. Without it, the server still starts but returns 503 with a placeholder for translation requests — all other functionality (sessions CRUD, health check, UI) works normally.
+The `GOOGLE_TRANSLATE_API_KEY` secret is configured in Cursor Cloud Secrets and injected as an environment variable. The Express server reads it via `process.env.GOOGLE_TRANSLATE_API_KEY` (dotenv will not override an existing env var). If you need to override it locally, create `.env` from `.env.example`. Without the key, the server still starts but returns 503 with a placeholder for translation requests — all other functionality (sessions CRUD, health check, UI) works normally.
 
 ### Gotchas
 
